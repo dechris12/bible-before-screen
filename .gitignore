@@ -1,0 +1,4 @@
+app/release.jks
+*.jks
+build/
+.gradle/
