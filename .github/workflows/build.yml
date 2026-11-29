@@ -1,0 +1,35 @@
+name: Build, sign and release
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+jobs:
+  build:
+    if: endsWith(github.repository, '-private')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Android SDK (use the one already on the runner)
+        run: |
+          SM=$(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -1)
+          yes | $SM --licenses > /dev/null || true
+          $SM "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - name: Restore signing key
+        run: echo "${{ secrets.KS_B64 }}" | base64 -d > app/release.jks
+      - name: Build signed APK (direct) and AAB (Play)
+        env: { KS_PASS: "${{ secrets.KS_PASS }}" }
+        run: gradle assembleDirectRelease bundlePlayRelease --no-daemon -PvCode=${{ github.run_number }} -PghRepo=${{ github.repository_owner }}/bible-before-screen
+      - name: Collect files
+        run: |
+          cp app/build/outputs/apk/direct/release/*.apk BibleBeforeScreen.apk
+          cp app/build/outputs/bundle/playRelease/*.aab BibleBeforeScreen-play.aab
+          sha256sum BibleBeforeScreen.apk | cut -d' ' -f1 > sha.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: BibleBeforeScreen-apk, path: "BibleBeforeScreen.apk\nBibleBeforeScreen-play.aab\nsha.txt" }
+      - name: Publish release (powers in-app update + store downloads)
+        env: { GH_TOKEN: "${{ secrets.PUB_TOKEN }}" }
+        run: |
+          gh release create v${{ github.run_number }} BibleBeforeScreen.apk BibleBeforeScreen-play.aab --repo ${{ github.repository_owner }}/bible-before-screen --title "Bible Before Screen 1.0.${{ github.run_number }}" --notes "Automatic signed build ${{ github.run_number }}. APK SHA-256: $(cat sha.txt)"
