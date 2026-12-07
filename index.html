@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bible Before Screen — Read God's Word first, then enjoy your phone</title>
+<meta name="description" content="Bible Before Screen locks the apps that steal your time until you read Scripture. Offline Bible, audio Bible, notes. Free.">
+<meta name="theme-color" content="#1B1209">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' fill='%231B1209'/%3E%3Cpath d='M28,26h52v56h-52z' fill='%23C9973B'/%3E%3Cpath d='M51,36h6v36h-6z M41,48h26v6h-26z' fill='%231B1209'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root{--ink:#1B1209;--ink2:#2A1D10;--gold:#C9973B;--gold2:#E8C77A;--paper:#F5E9CF;--mut:#cdbd9c}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;max-width:100%;background:var(--ink);color:var(--paper);font:17px/1.65 Lora,Georgia,serif;overflow-x:hidden;overflow-wrap:break-word}
+img,svg,video{max-width:100%}
+h1,h2,h3,.brand,.btn{font-family:Cinzel,Georgia,serif}
+a{color:var(--gold2)}
+
+/* Background effects live in a clipped box, so nothing can push the page sideways on phones */
+.bg{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.rays{--s:calc(max(100vw,100vh)*1.8);position:absolute;left:50%;top:18%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(232,199,122,.07) 0 6deg,transparent 6deg 16deg);animation:spin 160s linear infinite;-webkit-mask-image:radial-gradient(circle calc(max(100vw,100vh)*.85) at 50% 50%,#000,transparent);mask-image:radial-gradient(circle calc(max(100vw,100vh)*.85) at 50% 50%,#000,transparent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{position:absolute;top:-20vh;left:50%;width:min(120vw,1500px);height:70vh;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(201,151,59,.28),transparent 65%)}
+
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;max-width:1080px;margin:auto;padding:18px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;color:var(--gold2);text-decoration:none}
+.brand svg{width:36px;height:36px;border-radius:10px;flex:none}
+nav a.l{margin-left:22px;text-decoration:none;color:var(--mut);font-size:15px}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+.hero{text-align:center;padding:48px 0 70px}
+.hero .logo{width:132px;height:132px;border-radius:32px;box-shadow:0 0 0 1px rgba(232,199,122,.35),0 20px 80px rgba(201,151,59,.35);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(30px,7vw,64px);line-height:1.1;margin:26px 0 12px;background:linear-gradient(180deg,#fff3d6,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(17px,2.6vw,23px);color:var(--paper);opacity:.9;max-width:680px;margin:auto;font-style:italic}
+.verse{margin:18px auto 0;color:var(--gold2);font-size:15px;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1B1209;text-decoration:none;font-weight:700;padding:17px 34px;border-radius:16px;font-size:18px;letter-spacing:.04em;box-shadow:0 10px 40px rgba(201,151,59,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(201,151,59,.5)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1.5px solid rgba(232,199,122,.5);box-shadow:none}
+.cta{margin-top:34px;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
+.meta{margin-top:14px;font-size:14px;color:var(--mut);max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+#meta2{word-break:break-all}
+section{padding:56px 0}
+h2{font-size:clamp(24px,4.4vw,38px);text-align:center;color:var(--gold2);margin-bottom:10px}
+.lead{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}
+.card{min-width:0;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(232,199,122,.2);border-radius:20px;padding:24px;backdrop-filter:blur(6px);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(232,199,122,.55)}
+.card .i{font-size:28px;margin-bottom:8px}
+.card h3{font-size:18px;color:var(--gold2);margin-bottom:6px}
+.card p{font-size:15.5px;color:var(--paper);opacity:.85}
+.steps{counter-reset:s;display:grid;gap:16px;max-width:760px;margin:auto}
+.step{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(232,199,122,.18);border-radius:18px;padding:18px 20px}
+.step>div{min-width:0}
+.step:before{counter-increment:s;content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:700 18px Cinzel,serif}
+.step b{color:var(--gold2)}
+details{max-width:760px;margin:10px auto;background:rgba(255,255,255,.04);border:1px solid rgba(232,199,122,.18);border-radius:16px;padding:16px 20px}
+summary{cursor:pointer;color:var(--gold2);font-family:Cinzel,serif;font-size:17px}
+details p{margin-top:10px;opacity:.9;font-size:16px}
+.final{text-align:center;padding:70px 0 40px}
+footer{border-top:1px solid rgba(232,199,122,.18);text-align:center;padding:30px 22px 50px;color:var(--mut);font-size:14px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:600px){
+ nav{flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:16px 14px}
+ .brand{justify-content:center;font-size:14px;text-align:center}
+ nav>div{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 16px;width:100%}
+ nav a.l{margin-left:0;font-size:13px;padding:3px 0}
+ .wrap{padding:0 16px}
+ .hero{padding:35px 0 48px}
+ .hero .logo{width:108px;height:108px;border-radius:26px}
+ h1{font-size:clamp(28px,9vw,43px);margin:22px 0 12px}
+ .sub{font-size:17px;padding:0 5px}
+ .verse{font-size:13px;padding:0 8px}
+ .cta{flex-direction:column;align-items:center;justify-content:center;gap:11px;width:100%;margin-top:25px}
+ .btn{padding:11px 19px;font-size:13px;border-radius:12px;gap:7px;min-height:42px;max-width:100%;text-align:center}
+ .cta .btn{width:auto;min-width:0;max-width:100%}
+ .meta{font-size:12px;padding:0 5px;line-height:1.7}
+ section{padding:42px 0}
+ h2{font-size:26px}
+ .lead{font-size:14px;padding:0 5px;margin-bottom:25px}
+ .grid{grid-template-columns:1fr;gap:13px}
+ .card{padding:20px}
+ .step{gap:12px;padding:15px 13px;font-size:14px;line-height:1.6}
+ .step:before{width:34px;height:34px;font-size:16px}
+ details{padding:14px 15px}
+ summary{font-size:15px}
+ details p{font-size:14px}
+ .final{padding:50px 0 30px}
+ footer{padding:24px 14px 35px;font-size:12px}
+}
+@media(max-width:360px){
+ .brand{font-size:12px}
+ nav>div{gap:7px 12px}
+ nav a.l{font-size:12px}
+ .btn{font-size:12px;padding:10px 14px}
+ .hero .logo{width:96px;height:96px}
+ .step{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .rays,.logo{animation:none}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div class="bg" aria-hidden="true"><div class="rays"></div><div class="glow"></div></div>
+
+<nav>
+<a class="brand" href="#">
+<svg viewBox="0 0 108 108" aria-hidden="true"><use href="#logo"/></svg>
+BIBLE BEFORE SCREEN
+</a>
+<div>
+<a class="l" href="#features">Features</a>
+<a class="l" href="#how">How it works</a>
+<a class="l" href="#install">Install</a>
+<a class="l" href="#faq">FAQ</a>
+</div>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="logo" viewBox="0 0 108 108">
+<rect width="108" height="108" fill="#1B1209"/>
+<path fill="#3A2D20" d="M42,20h24a8,8 0 0 1 8,8v48a8,8 0 0 1 -8,8h-24a8,8 0 0 1 -8,-8v-48a8,8 0 0 1 8,-8z"/>
+<path fill="#120C06" d="M44,25h20a5,5 0 0 1 5,5v42a5,5 0 0 1 -5,5h-20a5,5 0 0 1 -5,-5v-42a5,5 0 0 1 5,-5z"/>
+<circle cx="54" cy="30" r="17" fill="#C9973B" opacity=".25"/>
+<path fill="#F5E9CF" d="M52,28h4v22h-4z M46,35h16v4h-16z"/>
+<path fill="#E8C77A" d="M54,66C47,60 35,59 25,63L25,85C35,81 47,82 54,88z"/>
+<path fill="#C9973B" d="M54,66C61,60 73,59 83,63L83,85C73,81 61,82 54,88z"/>
+<path fill="#1B1209" d="M53,66h2v22h-2z M30,69h18v2h-18z M30,74h18v2h-18z M60,69h18v2h-18z M60,74h18v2h-18z"/>
+</symbol>
+</defs>
+</svg>
+
+<main class="wrap">
+
+<header class="hero">
+<svg class="logo" viewBox="0 0 108 108" role="img" aria-label="Bible Before Screen logo">
+<use href="#logo"/>
+</svg>
+
+<h1>Bible Before Screen</h1>
+<p class="sub">Read God's Word first. Then enjoy your phone.</p>
+<p class="verse">“Seek ye first the kingdom of God, and his righteousness.” — Matthew 6:33</p>
+
+<div class="cta">
+<a id="dl" class="btn" href="#">⬇ Download for Android</a>
+<a class="btn ghost" href="#how">See how it works</a>
+</div>
+
+<p class="meta" id="meta">Free · No ads · Android 8.0 or newer</p>
+<p class="meta" id="downloads" aria-live="polite">Total downloads: Loading...</p>
+</header>
+
+<section id="features">
+<h2 class="reveal">Everything to bring you closer to God</h2>
+<p class="lead reveal">A focused app that does one thing well: puts Scripture before your scrolling.</p>
+
+<div class="grid">
+<div class="card reveal"><div class="i">🔒</div><h3>Locks your time-wasters</h3><p>Choose TikTok, Instagram, games — any app. When it's time to read, they lock until you do, with a soft bell to call you back to the Word.</p></div>
+<div class="card reveal"><div class="i">⏱</div><h3>You set the rhythm</h3><p>Lock every few hours, and read by chapters or by just a few verses. Add set times too.</p></div>
+<div class="card reveal"><div class="i">📖</div><h3>Bible with no internet</h3><p>KJV and Basic English are built in. Download more translations once and read offline forever.</p></div>
+<div class="card reveal"><div class="i">🎧</div><h3>Audio Bible, word by word</h3><p>Listen chapter after chapter. Each verse and word is highlighted as it is read, with pause, next and previous in your notifications.</p></div>
+<div class="card reveal"><div class="i">🔊</div><h3>Listen to unlock</h3><p>Prefer to listen? Press play on the lock screen. Listening all the way through counts as reading.</p></div>
+<div class="card reveal"><div class="i">🖍</div><h3>Highlight, bookmark &amp; share</h3><p>Colour your verses, bookmark favourites, copy them, or share a beautiful verse image with a preview.</p></div>
+<div class="card reveal"><div class="i">📝</div><h3>Notes &amp; voice notes</h3><p>Write, speak to text, or record what God is saying to you. Add a note right from the reading screen.</p></div>
+<div class="card reveal"><div class="i">🏛</div><h3>Encouragement &amp; your temple</h3><p>Streak celebrations, a verse of the day, fresh encouragement every time, and a temple that grows as you read.</p></div>
+<div class="card reveal"><div class="i">🛡</div><h3>Strict &amp; private</h3><p>Strict mode keeps you honest. Everything stays on your phone. No ads, no trackers.</p></div>
+</div>
+</section>
+
+<section id="how">
+<h2 class="reveal">How it works</h2>
+<p class="lead reveal">Set it up in about two minutes.</p>
+<div class="steps">
+<div class="step reveal"><div><b>Answer a few questions.</b> How often you read, how long you're on your phone, how often to lock and how much to read: chapters or verses.</div></div>
+<div class="step reveal"><div><b>Pick the apps to lock.</b> Only the apps you choose are ever locked.</div></div>
+<div class="step reveal"><div><b>Turn on the permissions.</b> The app shows you exactly where to tap on your phone.</div></div>
+<div class="step reveal"><div><b>Read or listen, then enjoy.</b> Open a locked app after the gap and you'll see “Read to unlock”. Read it, or press play and listen. Your apps open again.</div></div>
+</div>
+</section>
+
+<section id="install">
+<h2 class="reveal">Install in 3 steps</h2>
+<p class="lead reveal">The download is a direct, signed APK from our official page.</p>
+<div class="steps">
+<div class="step reveal"><div><b>Download</b> the file, then tap it. If Android asks, allow your browser to “Install unknown apps”.</div></div>
+<div class="step reveal"><div><b>Open Bible BS</b> and follow the setup. It will ask to <b>Allow restricted settings</b> first: tap the button, then ⋮ → Allow restricted settings.</div></div>
+<div class="step reveal"><div><b>Turn on Usage access</b> and the other permissions when the app shows each step. Done.</div></div>
+</div>
+<div class="cta">
+<a class="btn dl2" href="#">⬇ Download Bible Before Screen</a>
+</div>
+</section>
+
+<section id="faq">
+<h2 class="reveal">Questions</h2>
+<details class="reveal"><summary>Is it free?</summary><p>Yes. No ads, no accounts and no tracking.</p></details>
+<details class="reveal"><summary>Why does it need Usage access and “Display over other apps”?</summary><p>Usage access tells the app which app is open so it can lock the ones you chose. Display over other apps lets the “Read to unlock” screen appear on top. Nothing leaves your phone, and the app never reads your messages or screen.</p></details>
+<details class="reveal"><summary>Can I listen instead of reading?</summary><p>Yes. On the lock screen, press play. The passage is read aloud with the words highlighted, and listening to the end counts as reading. You can turn this off in Settings.</p></details>
+<details class="reveal"><summary>Can I share a verse?</summary><p>Yes. Tap a verse in the Bible tab to select it, then copy it, highlight it, bookmark it, or share it as a styled image with a preview.</p></details>
+<details class="reveal"><summary>What is the temple?</summary><p>Every reading adds a stone to your temple on the home screen. It grows from a foundation to walls, pillars, a roof and more as you stay faithful.</p></details>
+<details class="reveal"><summary>Can I still change settings?</summary><p>Yes — whenever you aren't locked. In strict mode, settings are hidden while it's time to read.</p></details>
+<details class="reveal"><summary>Does the Bible work without internet?</summary><p>Yes. KJV and Basic English are inside the app. Other translations download once from Settings.</p></details>
+<details class="reveal"><summary>The lock stopped working on my phone. What do I do?</summary><p>Some phones close background apps to save battery. Open Settings, then Keep it running, and follow the steps for auto-start and unrestricted battery. The app restarts itself within seconds when your phone stops it.</p></details>
+<details class="reveal"><summary>It says “App not installed as package appears to be invalid”. What do I do?</summary><p>The download was probably cut off or damaged. Delete the file and download it again on a steady connection. The size should match the size shown at the top of this page, and the SHA-256 at the bottom of this page should match the file. Also uninstall any older copy of Bible BS first, and open the file from your Files app if the browser fails.</p></details>
+<details class="reveal"><summary>How do I update?</summary><p>The app tells you when a new version is ready and installs it with one tap.</p></details>
+</section>
+
+<section class="final">
+<h2 class="reveal">Put God first today</h2>
+<div class="cta">
+<a class="btn dl2" href="#">⬇ Download for Android</a>
+</div>
+<p class="meta" id="meta2"></p>
+</section>
+
+</main>
+
+<footer>
+© Bible Before Screen · <a id="priv" href="#">Privacy policy</a> · <a id="rel" href="#">All versions</a>
+</footer>
+
+<script>
+(function(){
+
+var u=(location.hostname.split('.')[0]||'dechris12'),
+r=(location.pathname.split('/')[1]||'bible-before-screen');
+
+if(location.hostname.indexOf('github.io')<0){
+ u='dechris12';
+ r='bible-before-screen';
+}
+
+var repo=u+'/'+r;
+var apk='https://github.com/'+repo+'/releases/latest/download/BibleBeforeScreen.apk';
+
+document.querySelectorAll('#dl,.dl2').forEach(function(a){
+ a.href=apk;
+});
+
+document.getElementById('priv').href='https://github.com/'+repo+'/blob/main/PRIVACY.md';
+document.getElementById('rel').href='https://github.com/'+repo+'/releases';
+
+fetch('https://api.github.com/repos/'+repo+'/releases/latest')
+.then(function(x){
+ if(!x.ok)throw new Error('GitHub release unavailable');
+ return x.json();
+})
+.then(function(j){
+
+ var a=(j.assets||[]).filter(function(x){
+  return /\.apk$/i.test(x.name);
+ })[0];
+
+ if(!a)return;
+
+ var mb=(a.size/1048576).toFixed(1);
+ var d=new Date(j.published_at).toLocaleDateString(undefined,{
+  year:'numeric',
+  month:'short',
+  day:'numeric'
+ });
+
+ var m=/SHA-256:\s*([a-f0-9]{64})/i.exec(j.body||'');
+
+ var t='Version '+(j.tag_name||'').replace('v','1.0.')+' · '+mb+' MB · Updated '+d+' · Free · Android 8.0+';
+
+ document.getElementById('meta').textContent=t;
+
+ if(m){
+  document.getElementById('meta2').textContent='SHA-256: '+m[1];
+ }
+
+})
+.catch(function(){});
+
+/* Fetch and calculate total APK downloads across GitHub releases */
+
+fetch('https://api.github.com/repos/'+repo+'/releases?per_page=100')
+.then(function(x){
+ if(!x.ok)throw new Error('GitHub downloads unavailable');
+ return x.json();
+})
+.then(function(releases){
+
+ var total=0;
+
+ releases.forEach(function(release){
+  (release.assets||[]).forEach(function(asset){
+   if(/\.apk$/i.test(asset.name)){
+    total+=Number(asset.download_count)||0;
+   }
+  });
+ });
+
+ document.getElementById('downloads').textContent=
+  'Total downloads: '+total.toLocaleString();
+
+})
+.catch(function(){
+ document.getElementById('downloads').textContent=
+  'Total downloads: Unavailable';
+});
+
+/* Scroll reveal animation */
+
+var io=new IntersectionObserver(function(es){
+ es.forEach(function(e){
+  if(e.isIntersecting){
+   e.target.classList.add('in');
+   io.unobserve(e.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(function(el){
+ io.observe(el);
+});
+
+})();
+</script>
+
+</body>
+</html>
