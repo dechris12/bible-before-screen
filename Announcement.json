@@ -1,0 +1,15 @@
+{
+  "announcements": [
+    {
+      "id": "welcome-1",
+      "title": "Welcome to Bible Before Screen",
+      "message": "Thank you for installing. Read first, scroll later.\n\nNew: read by verses or chapters, word-by-word highlight in the audio Bible, and share verses as beautiful images.",
+      "date": "2026-12-01",
+      "expires": "",
+      "button_text": "Visit our website",
+      "button_url": "https://biblebeforescreen.vercel.app",
+      "target": "all",
+      "active": true
+    }
+  ]
+}
