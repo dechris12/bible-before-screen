@@ -43,6 +43,23 @@ h1{font-size:clamp(30px,7vw,64px);line-height:1.1;margin:26px 0 12px;background:
 .meta{margin-top:14px;font-size:14px;color:var(--mut);max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 #meta2{word-break:break-all}
 section{padding:56px 0}
+.support-preview{padding:8px 0 34px}
+.support-inner{max-width:850px;margin:auto;text-align:center;padding:30px 26px;border:1px solid rgba(232,199,122,.42);border-radius:24px;background:linear-gradient(145deg,rgba(201,151,59,.17),rgba(255,255,255,.035));box-shadow:0 18px 55px rgba(0,0,0,.2)}
+.support-kicker{color:var(--gold2);font:700 13px Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.support-inner h2{margin-bottom:12px}
+.support-inner p{max-width:680px;margin:0 auto;color:var(--paper);opacity:.9;font-size:16px}
+.support-inner .btn{margin-top:20px}
+.support-page{max-width:850px;margin:0 auto}
+.support-page .card{margin-bottom:16px}
+.support-steps{display:grid;gap:12px;margin-top:18px}
+.support-step{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid rgba(232,199,122,.2);border-radius:16px;background:rgba(255,255,255,.035)}
+.support-step strong{display:block;color:var(--gold2);font-family:Cinzel,Georgia,serif;margin-bottom:3px}
+.support-note{color:var(--mut);font-size:14px;text-align:center;margin-top:18px}
+.msupport{margin:15px 0 0;padding:14px 12px;border:1px solid rgba(232,199,122,.3);border-radius:15px;background:rgba(201,151,59,.09)}
+.msupport strong{display:block;color:var(--gold2);font:700 14px Cinzel,Georgia,serif;margin-bottom:5px}
+.msupport p{font-size:12.5px;margin-bottom:10px}
+.mcard .msupport .btn{padding:9px 14px;font-size:12px}
+
 h2{font-size:clamp(24px,4.4vw,38px);text-align:center;color:var(--gold2);margin-bottom:10px}
 .lead{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 34px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}
@@ -110,6 +127,9 @@ html.nos{overflow:hidden}
  nav a.l{margin-left:0;font-size:13px;padding:3px 0}
  .wrap{padding:0 16px}
  .hero{padding:35px 0 48px}
+ .support-inner{padding:23px 16px;border-radius:19px}
+ .support-inner p{font-size:14px}
+ .support-step{padding:14px 12px;font-size:14px}
  .hero .logo{width:108px;height:108px;border-radius:26px}
  h1{font-size:clamp(28px,9vw,43px);margin:22px 0 12px}
  .sub{font-size:17px;padding:0 5px}
@@ -163,6 +183,7 @@ BIBLE BEFORE SCREEN
 <a class="l" href="#install">Install</a>
 <a class="l" href="#faq">FAQ</a>
 <a class="l" href="#about">About</a>
+<a class="l" href="#support">Support</a>
 </div>
 </nav>
 
@@ -196,11 +217,21 @@ BIBLE BEFORE SCREEN
 <div class="cta">
 <a id="dl" class="btn" href="#">⬇ Download for Android</a>
 <a class="btn ghost" href="#how">See how it works</a>
+<a class="btn ghost" href="#support">❤️ Support our mission</a>
 </div>
 
 <p class="meta" id="meta">Free · No ads · Android 8.0 or newer</p>
 <p class="meta" id="downloads" aria-live="polite">Total downloads: Loading...</p>
 </header>
+
+<section class="support-preview" aria-labelledby="support-preview-title">
+  <div class="support-inner">
+    <div class="support-kicker">❤️ A little help goes a long way</div>
+    <h2 id="support-preview-title">Help Keep Bible Before Screen Free &amp; Ad-Free</h2>
+    <p>Bible Before Screen is free for everyone. If this app has blessed you, you can help Havenova-X maintain it, improve it, and keep sharing God's Word without ads or paywalls. Giving is always optional.</p>
+    <a class="btn" href="#support">See how to support</a>
+  </div>
+</section>
 
 <div class="tiles">
 <a class="card tile reveal" href="#features"><div class="i">✨</div><h3>Features</h3><p>Everything the app does for you.</p><span class="go">Open &rarr;</span></a>
@@ -276,6 +307,35 @@ BIBLE BEFORE SCREEN
 
 
 
+<section class="screen" id="support">
+<h2 class="reveal">Support Havenova-X</h2>
+<p class="lead reveal">Help us keep Bible Before Screen free, ad-free, and available to everyone.</p>
+<div class="support-page">
+  <div class="card reveal">
+    <div class="i">❤️</div>
+    <h3>Help keep God's Word accessible</h3>
+    <p>Bible Before Screen was created to help people put God's Word first. Your voluntary support helps Havenova-X maintain the app, fix issues, improve its features, and continue developing tools that serve the Kingdom.</p>
+    <p style="margin-top:12px">We promise to keep Bible Before Screen free for everyone: no ads, no paywalls, and no one turned away from God's Word. Giving is never required, and you will always have access to the full app whether you give or not.</p>
+  </div>
+  <div class="card reveal">
+    <h3>How to support us</h3>
+    <p>You can find the available donation options directly inside the app:</p>
+    <div class="support-steps">
+      <div class="support-step"><span>1.</span><div><strong>From the Home screen</strong>Open Bible Before Screen and tap the <b>Support</b> button at the top-right of the Home screen.</div></div>
+      <div class="support-step"><span>2.</span><div><strong>Or from Settings</strong>Open <b>Settings</b>, scroll down, and tap <b>Support Havenova-X</b>.</div></div>
+    </div>
+    <p class="support-note">The support page inside the app will show you the available ways to contribute. Every gift is appreciated, but support is completely optional.</p>
+  </div>
+  <div class="card reveal">
+    <h3>A gift given freely</h3>
+    <p><i>“Freely ye have received, freely give.”</i> — Matthew 10:8</p>
+    <p style="margin-top:12px"><i>“Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.”</i> — 2 Corinthians 9:7</p>
+    <p style="margin-top:14px;color:var(--gold2)">Thank you for being part of this mission. Every gift is a seed sown for the Kingdom. God bless you!</p>
+  </div>
+</div>
+<div class="cta"><a class="btn ghost" href="#home">Back to Home</a><a class="btn" href="https://www.havenovax.name.ng/store" target="_blank" rel="noopener">Explore More Havenova-X Apps</a></div>
+</section>
+
 <section class="screen" id="about">
 <h2 class="reveal">About Bible Before Screen</h2>
 <p class="lead reveal">A simple idea: put God's Word first, then enjoy your phone.</p>
@@ -309,7 +369,12 @@ BIBLE BEFORE SCREEN
 <p class="mretry" id="dlr" hidden><button class="btn ghost" id="dlretry" type="button">Try again</button></p>
 <div class="mdiv"></div>
 <p class="mmore">Get More Of Our Apps</p>
-<a class="btn" id="dlstore" href="https://www.havenovax.name.ng/store" target="_blank" rel="noopener">Open Our Store</a>
+<a class="btn" id="dlstore" href="https://www.havenovax.name.ng/store" target="_blank" rel="noopener">Explore More Apps</a>
+<div class="msupport">
+  <strong>❤️ Enjoying Bible Before Screen?</strong>
+  <p>Help us keep it free and ad-free. Support is always optional.</p>
+  <a class="btn ghost" id="dlsupport" href="#support">How to support Havenova-X</a>
+</div>
 </div>
 </div>
 <noscript><style>.screen{display:block!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
@@ -369,6 +434,7 @@ function begin(){
  },function(){clearTimeout(to);if(my===run)fail();});
 }
 X.addEventListener('click',closeM);
+document.getElementById('dlsupport').addEventListener('click',function(e){e.preventDefault();closeM();location.hash='#support';});
 RT.addEventListener('click',begin);
 M.addEventListener('click',function(e){if(e.target===M)closeM();});
 document.addEventListener('keydown',function(e){
@@ -460,8 +526,8 @@ document.querySelectorAll('.reveal').forEach(function(el){
 
 /* Screens: each menu item is its own screen */
 
-var screens=['home','features','how','install','faq','about'],
- titles={home:'Bible Before Screen — Read God\'s Word first, then enjoy your phone',features:'Features — Bible Before Screen',how:'How it works — Bible Before Screen',install:'Install — Bible Before Screen',faq:'Questions — Bible Before Screen',about:'About — Bible Before Screen'},
+var screens=['home','features','how','install','faq','about','support'],
+ titles={home:'Bible Before Screen — Read God\'s Word first, then enjoy your phone',features:'Features — Bible Before Screen',how:'How it works — Bible Before Screen',install:'Install — Bible Before Screen',faq:'Questions — Bible Before Screen',about:'About — Bible Before Screen',support:'Support Havenova-X — Bible Before Screen'},
  navLinks=document.querySelectorAll('nav a.l');
 function route(){
  var h=(location.hash||'#home').slice(1);if(screens.indexOf(h)<0)h='home';
